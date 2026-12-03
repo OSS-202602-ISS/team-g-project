@@ -6,10 +6,10 @@ explain, is not**. Submitting AI output as-is results in a deduction.
 
 Add one row per meaningful use. Keep it honest and short.
 
-| Date | Who | Tool | What you asked for | What you did with the answer |
-|---|---|---|---|---|
-| 2026-MM-DD | \<name\> | \<ChatGPT / Gemini / Copilot / course assistant\> | "Explain this pandas KeyError" | Understood the cause, renamed the column myself |
-| | | | | |
+|Date|Who|Tool|What you asked for|What you did with the answer|
+|-|-|-|-|-|
+|2026-12-03|Sandesh Baral|ChatGPT|Help me understand the repository workflow and process.py task|Followed the guidance, checked the code, and ran pytest to verify the results|
+||||||
 
 ## The rule you are graded on
 
@@ -23,7 +23,8 @@ If the answer to any of these is "the AI wrote it", that code is not finished ye
 
 ## Good prompts to reuse
 
-- "Explain this error message line by line: \<paste error\>"
-- "I want to \<goal\>. Here is my code: \<paste\>. What is the smallest change
-  that gets me there, and what does that change do?"
-- "Review this function for edge cases I have not handled - do not rewrite it."
+* "Explain this error message line by line: <paste error>"
+* "I want to <goal>. Here is my code: <paste>. What is the smallest change
+that gets me there, and what does that change do?"
+* "Review this function for edge cases I have not handled - do not rewrite it."
+
