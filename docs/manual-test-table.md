@@ -1,36 +1,18 @@
-# Execution Results / Manual Test Table
-
-Required deliverable. It answers one question for the grader: **does it run, and
-how do you know?** Fill in one row per case you actually ran, including the ones
-that failed before you fixed them.
-
-## How to run
-
-```bash
-python -m src.main --input <your input file> --config config.yaml
-python -m pytest
-```
-
-## Manual test table
-
 | # | Case | Command / input | Expected | What actually happened | Pass? |
 |---|---|---|---|---|---|
-| 1 | Normal input | `python -m src.main` | Table with the records above the threshold | | ☐ |
-| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | | ☐ |
-| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | | ☐ |
-| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | | ☐ |
-| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | | ☐ |
-| 6 | Warn-only filtering | `python -m src.main --input data/servers.csv --config config.yaml` | Only servers with `warn` status are kept | | ☐ |
+| 1 | Normal input | `python -m src.main` | Table with records above threshold | Read 5 records and displayed disk (92), network (78), and cpu (85). Average 85.0, highest Disk. | Yes |
+| 2 | Empty input file | `--input data/empty.csv` | Clear message, no crash | Not tested yet. | Not tested |
+| 3 | Missing input file | `--input data/nope.csv` | Clear message naming the file | Not tested yet. | Not tested |
+| 4 | Threshold keeps nothing | `min_score: 999` in config | Empty table, count 0, no crash | Not tested yet. | Not tested |
+| 5 | Excel output | `--excel output/results.xlsx` | File exists and opens in Excel | Not tested yet. | Not tested |
+| 6 | Warn-only filtering | `--input data/servers.csv --config config.yaml` | Only servers with warn status are kept | Not tested yet. | Not tested |
 
 ## Automated tests
 
-```
-paste the last lines of your `python -m pytest` run here, e.g.
-3 passed in 0.03s
+```text
+3 passed in 0.06s
 ```
 
 ## Known limitations
 
-Being honest here scores better than pretending. One line each.
-
-- \<e.g. only reads UTF-8 CSV files\>
+- The manual tests for empty input, missing input, Excel output, and warn-only filtering have not yet been completed.
