@@ -1,21 +1,12 @@
-"""Input and output helpers - already written for you.
 
-Read this file to see how the whitelisted libraries are used in practice, but
-you do not have to change anything here to finish track A.
-
-Libraries used here (all from the course whitelist):
-    PyYAML  - read config.yaml
-    pandas  - read the input CSV
-    rich    - print the result table in the terminal
-    openpyxl- save the result as an Excel file (through pandas)
-    loguru  - log what the tool is doing
-"""
+"""Input and output helpers."""
 
 from __future__ import annotations
 
 from pathlib import Path
 
 import pandas as pd
+from pandas.errors import EmptyDataError
 import yaml
 from loguru import logger
 from rich.console import Console
@@ -33,8 +24,16 @@ def load_config(path: str | Path) -> dict:
 
 
 def read_records(path: str | Path) -> list[dict]:
-    """Read the input CSV into a list of dictionaries (one per row)."""
-    frame = pd.read_csv(path)
+    """Read the input CSV into a list of dictionaries."""
+    try:
+        frame = pd.read_csv(path)
+    except EmptyDataError:
+        logger.warning("Input CSV {} is empty; no records to process", path)
+        return []
+    except FileNotFoundError:
+        logger.error("Input CSV file not found: {}", path)
+        raise SystemExit(1)
+
     records = frame.to_dict(orient="records")
     logger.info("Read {} records from {}", len(records), path)
     return records
@@ -51,7 +50,7 @@ def render_table(records: list[dict], title: str) -> None:
 
 
 def save_excel(records: list[dict], path: str | Path) -> None:
-    """Save the records as an .xlsx file next to your project."""
+    """Save the records as an Excel file."""
     Path(path).parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(records).to_excel(path, index=False)
     logger.info("Saved {} records to {}", len(records), path)
