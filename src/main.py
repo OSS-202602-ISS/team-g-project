@@ -1,63 +1,64 @@
-"""Entry point: the one command that runs your tool.
 
-    python -m src.main
-    python -m src.main --input data/sample_input.csv --config config.yaml
-
-The pipeline is deliberately small - input, one processing step, output:
-
-    read_records()  ->  filter_records() + summarize()  ->  render_table() / save_excel()
-                            ^^^^ your two blanks ^^^^
-"""
+"""Student Attendance Checker."""
 
 from __future__ import annotations
 
 import argparse
-import sys
 
-from dotenv import load_dotenv
-from loguru import logger
+from rich.console import Console
+from rich.table import Table
 
 from src import io_utils, process
 
-
-def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Course project tool (template)")
-    parser.add_argument("--input", default="data/sample_input.csv", help="input CSV file")
-    parser.add_argument("--config", default="config.yaml", help="YAML config file")
-    parser.add_argument("--excel", default="", help="optional .xlsx output path")
-    return parser.parse_args(argv)
+console = Console()
 
 
-def main(argv: list[str] | None = None) -> int:
-    # Secrets, if your tool ever needs any, come from .env - never from code.
-    load_dotenv()
+def main() -> int:
+    parser = argparse.ArgumentParser(
+        description="Student Attendance Checker"
+    )
+    parser.add_argument(
+        "--input",
+        default="data/attendance.csv",
+        help="Attendance CSV file"
+    )
+    parser.add_argument(
+        "--excel",
+        default="low_attendance.xlsx",
+        help="Excel output file"
+    )
+    args = parser.parse_args()
 
-    args = parse_args(argv)
-    config = io_utils.load_config(args.config)
     records = io_utils.read_records(args.input)
 
     try:
-        kept = process.filter_records(records, config["min_score"])
-        summary = process.summarize(kept)
-    except NotImplementedError as error:
-        logger.error("{}", error)
-        print(
-            "\nThe program runs, but the two blanks are not filled in yet. Open\n"
-            "src/process.py, write the TODO functions, then run `python -m pytest`\n"
-            "and this command again.",
-            file=sys.stderr,
-        )
+        attendance = process.calculate_attendance(records)
+        low_attendance = process.find_low_attendance(attendance)
+    except (ValueError, KeyError, TypeError) as error:
+        console.print(f"[red]Invalid attendance data: {error}[/red]")
         return 1
 
-    io_utils.render_table(kept, title=config.get("title", "Results"))
-    print(
-        f"{summary['count']} record(s) kept - "
-        f"average {summary['average']}, "
-        f"highest {process.format_label(str(summary['highest']['name'])) if summary['highest'] else 'n/a'}"
+    table = Table(title="Students Below 75% Attendance")
+    table.add_column("Name")
+    table.add_column("Total Classes", justify="right")
+    table.add_column("Attended Classes", justify="right")
+    table.add_column("Attendance %", justify="right")
+
+    for student in low_attendance:
+        table.add_row(
+            str(student["name"]),
+            str(student["total_classes"]),
+            str(student["attended_classes"]),
+            f"{student['attendance_percentage']}%"
+        )
+
+    console.print(table)
+    console.print(
+        f"Found {len(low_attendance)} student(s) below 75% attendance."
     )
 
-    if args.excel:
-        io_utils.save_excel(kept, args.excel)
+    io_utils.save_excel(low_attendance, args.excel)
+
     return 0
 
 
