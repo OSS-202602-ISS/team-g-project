@@ -13,7 +13,6 @@ what the template itself imports - add, remove and edit as your project changes.
 | loguru | 0.7.3 | MIT | Logging what the tool did |
 | python-dotenv | 1.2.3 | BSD-3-Clause | Keeping secrets out of the code |
 | pytest | 9.1.1 | MIT | Automated tests |
-| \<add yours\> | | | |
 
 ## What each license asks of you
 
