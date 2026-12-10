@@ -1,7 +1,8 @@
+
 """Entry point: the one command that runs your tool.
 
     python -m src.main
-    python -m src.main --input data/sample_input.csv --config config.yaml
+    python -m src.main --input data/attendance.csv --config config.yaml
 
 The pipeline is deliberately small - input, one processing step, output:
 
@@ -22,7 +23,7 @@ from src import io_utils, process
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Course project tool (template)")
-    parser.add_argument("--input", default="data/sample_input.csv", help="input CSV file")
+    parser.add_argument("--input", default="data/attendance.csv", help="input CSV file")
     parser.add_argument("--config", default="config.yaml", help="YAML config file")
     parser.add_argument("--excel", default="", help="optional .xlsx output path")
     return parser.parse_args(argv)
