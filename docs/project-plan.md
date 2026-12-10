@@ -1,68 +1,45 @@
 # Project Plan
 
-Required deliverable, written in Chapter 11 and updated as things change.
-Keep it to this one page.
-
-In Chapter 11, copy your team's `[Team plan]` issue (in `practice-pr`) into
-this file:
-
-| `[Team plan]` issue | This file |
-|---|---|
-| Topic | 1. The tool - One sentence |
-| Track | 1. The tool - Track |
-| Input / Process / Output | 2. Scope |
-| Libraries (whitelist only) | 3. Open source we plan to use |
-| Roles | 4. Team and roles |
-
 ## 1. The tool
 
-- **Name**: \<project name\>
-- **One sentence**: \<what it does, for whom\>
-- **Category**: design / development / management / operations automation / data processing / security
-- **Track**: A only / A + B (keep one)
-  - A = required for every team: a small tool built with whitelist libraries (fill the two blanks)
-  - B = challenge, optional: Track A plus one extension of your own tool
+- **Name**: Student Attendance Checker
+- **One sentence**: A tool that reads student attendance records from a CSV file, identifies students with attendance below 75%, and reports the results for teachers.
+- **Category**: data processing
+- **Track**: A only
 
 ## 2. Scope - input, one processing step, output
 
 | | Our project |
 |---|---|
-| **Input** | \<file, values, or API response - be specific\> |
-| **Processing step** | \<the one decision or calculation the tool makes\> |
-| **Output** | \<terminal table / Excel file / log file - what the user sees\> |
+| **Input** | `data/attendance.csv` containing student names, total classes, and attended classes. |
+| **Processing step** | Calculate each student's attendance percentage and find students whose attendance is below 75%. |
+| **Output** | Display a formatted table of students with low attendance and save the results as `low_attendance.xlsx`. |
 
-**Definition of done**: one run command, one input, one output result.
-Anything beyond that is track B, not the baseline.
+**Definition of done**: One run command, one input CSV file, and one output Excel file containing students with attendance below 75%.
 
 ## 3. Open source we plan to use
 
 | Library | Why we need it | On the whitelist? |
 |---|---|---|
-| \<library\> | \<reason\> | yes / ask instructor |
-
-One row for each library. For example: `| pandas | reads servers.csv | yes |`
-
-Libraries not covered in class have a recipe card - read it before you add one.
+| pandas | Reads and filters the attendance CSV file. | yes |
+| rich | Displays the results in a formatted terminal table. | yes |
+| openpyxl | Saves the results as an Excel file. | yes |
 
 ## 4. Team and roles
 
-Write GitHub usernames (for example @gildong-hong). In a team of two or three,
-one person can take two roles. Roles can rotate later. If roles change, update
-this table.
-
 | Role | Who |
 |---|---|
-| PM | |
-| Developer | |
-| Documentation | |
-| Reviewer | |
+| PM | @Sandesh788 |
+| Developer | @Sandesh788, @NepaliDeepak |
+| Documentation | @Sandesh788 |
+| Reviewer | @NepaliDeepak |
 
 ## 5. Schedule
 
 | Chapter | What we finish |
 |---|---|
 | 11 | Repository set up, plan written, 3 issues opened, first feature branch |
-| 12 | Core feature works end to end (the two blanks are filled) |
+| 12 | Core feature works end to end |
 | 13 | Peer review, error handling, documentation complete, tests pass |
 | Final submission | Final tag, "My contribution" written, peer evaluation done |
 
@@ -70,4 +47,6 @@ this table.
 
 | What could go wrong | What we will do about it |
 |---|---|
-| \<e.g. our input file has empty cells or extra columns\> | \<e.g. shrink to one column and validate it\> |
+| Attendance CSV has missing or invalid values. | Validate the input data before calculating attendance. |
+| Attendance percentages are calculated incorrectly. | Test the calculation using sample attendance records. |
+| Excel output cannot be generated. | Check that the required Excel library is installed and test the output file. |
